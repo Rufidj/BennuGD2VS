@@ -1,0 +1,169 @@
+{
+    "Programa 2D": {
+        "prefix": ["main", "programa"],
+        "description": "Esqueleto de programa con ventana y bucle principal",
+        "body": [
+            "import \"libmod_gfx\";",
+            "import \"libmod_input\";",
+            "import \"libmod_misc\";",
+            "",
+            "PROCESS main()",
+            "BEGIN",
+            "    set_mode(${1:1280}, ${2:720});",
+            "    set_fps(${3:60}, 0);",
+            "    $0",
+            "    WHILE (NOT key(_ESC))",
+            "        FRAME;",
+            "    END",
+            "    exit();",
+            "END"
+        ]
+    },
+    "Programa 3D (libmod_3d)": {
+        "prefix": ["main3d", "escena3d", "g3d"],
+        "description": "Escena 3D mínima: cámara, cielo, sol y un cubo (libmod_3d, BennuGD2 y BennuGD3)",
+        "body": [
+            "import \"libmod_gfx\";",
+            "import \"libmod_input\";",
+            "import \"libmod_misc\";",
+            "import \"libmod_3d\";",
+            "",
+            "PROCESS main()",
+            "PRIVATE",
+            "    int escena; int camara; int sol; int malla; int material; int cubo;",
+            "    float giro;",
+            "END",
+            "BEGIN",
+            "    set_mode(${1:1280}, ${2:720}, MODE_WINDOW);",
+            "    set_fps(60, 0);",
+            "",
+            "    escena = g3d_scene_create(\"${3:escena}\");",
+            "    g3d_scene_set_active(escena);",
+            "",
+            "    camara = g3d_camera_create();",
+            "    g3d_camera_set_active(camara);",
+            "    g3d_camera_set_position(camara, 0.0, 2.0, 6.0);",
+            "    g3d_camera_look_at(camara, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0);",
+            "",
+            "    // el cielo es obligatorio: ilumina la escena",
+            "    g3d_sky_set_gradient(0.35, 0.55, 0.85, 0.85, 0.90, 0.97);",
+            "    g3d_sky_enable(1);",
+            "    g3d_set_ambient_light(0.3, 0.3, 0.35, 1.0);",
+            "",
+            "    sol = g3d_light_create(G3D_LIGHT_DIRECTIONAL, 1.0, 0.97, 0.9);",
+            "    g3d_light_set_direction(sol, -0.5, -1.0, -0.4);",
+            "    g3d_light_set_intensity(sol, 1.5);",
+            "    g3d_set_shadows(1);",
+            "",
+            "    malla = g3d_primitive_cube();",
+            "    material = g3d_material_create();",
+            "    g3d_material_set_color(material, 0.9, 0.3, 0.2, 1.0);",
+            "    g3d_material_set_roughness(material, 0.5);",
+            "",
+            "    cubo = g3d_entity_spawn(escena, 0, 0.0, 0.0, 0.0);   // escena, modelo (0 = ninguno), x, y, z",
+            "    g3d_entity_set_mesh(cubo, malla);",
+            "    g3d_entity_set_material(cubo, material);",
+            "    $0",
+            "    WHILE (NOT key(_ESC))",
+            "        giro += 1.0;",
+            "        g3d_entity_set_rotation(cubo, giro * 300.0, giro * 1000.0, 0.0);   // milésimas de grado",
+            "        FRAME;",
+            "    END",
+            "    exit();",
+            "END"
+        ]
+    },
+    "Proceso": {
+        "prefix": ["process", "proceso"],
+        "body": [
+            "PROCESS ${1:nombre}(${2:x, y})",
+            "PRIVATE",
+            "    ${3:int i;}",
+            "END",
+            "BEGIN",
+            "    ${4:graph = 1;}",
+            "    LOOP",
+            "        $0",
+            "        FRAME;",
+            "    END",
+            "END"
+        ]
+    },
+    "Proceso 3D (entidad)": {
+        "prefix": ["process3d", "entidad"],
+        "description": "Proceso que mueve una entidad 3D",
+        "body": [
+            "PROCESS ${1:objeto}(int escena, int malla, double px, double py, double pz)",
+            "PRIVATE int e;",
+            "BEGIN",
+            "    e = g3d_entity_spawn(escena, 0, px, py, pz);",
+            "    g3d_entity_set_mesh(e, malla);",
+            "    LOOP",
+            "        $0",
+            "        g3d_entity_set_position(e, px, py, pz);",
+            "        FRAME;",
+            "    END",
+            "ONEXIT",
+            "    g3d_entity_destroy(e);",
+            "END"
+        ]
+    },
+    "Función": {
+        "prefix": ["function", "funcion"],
+        "body": [
+            "FUNCTION ${1:int} ${2:nombre}(${3:int a})",
+            "BEGIN",
+            "    $0",
+            "    RETURN ${4:0};",
+            "END"
+        ]
+    },
+    "IF": {
+        "prefix": "if",
+        "body": ["IF (${1:condicion})", "    $0", "END"]
+    },
+    "IF ELSE": {
+        "prefix": "ifelse",
+        "body": ["IF (${1:condicion})", "    $2", "ELSE", "    $0", "END"]
+    },
+    "FOR": {
+        "prefix": "for",
+        "body": ["FOR (${1:i} = 0; $1 < ${2:10}; $1++)", "    $0", "END"]
+    },
+    "FROM": {
+        "prefix": "from",
+        "body": ["FROM ${1:i} = ${2:0} TO ${3:9};", "    $0", "END"]
+    },
+    "WHILE": {
+        "prefix": "while",
+        "body": ["WHILE (${1:condicion})", "    $0", "END"]
+    },
+    "REPEAT": {
+        "prefix": "repeat",
+        "body": ["REPEAT", "    $0", "UNTIL (${1:condicion});"]
+    },
+    "LOOP": {
+        "prefix": "loop",
+        "body": ["LOOP", "    $0", "    FRAME;", "END"]
+    },
+    "SWITCH": {
+        "prefix": "switch",
+        "body": ["SWITCH (${1:valor})", "    CASE ${2:1}:", "        $0", "    END", "    DEFAULT:", "    END", "END"]
+    },
+    "GLOBAL": {
+        "prefix": "global",
+        "body": ["GLOBAL", "    $0", "END"]
+    },
+    "PRIVATE": {
+        "prefix": "private",
+        "body": ["PRIVATE", "    $0", "END"]
+    },
+    "TYPE": {
+        "prefix": "type",
+        "body": ["TYPE ${1:nombre}", "    $0", "END"]
+    },
+    "import": {
+        "prefix": "import",
+        "body": "import \"${1|libmod_gfx,libmod_input,libmod_misc,libmod_sound,libmod_3d,libmod_net,libmod_video|}\";"
+    }
+}

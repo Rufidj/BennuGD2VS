@@ -1,11 +1,8 @@
 .vscode/**
-.vscode-test/**
-src/**
+.git/**
 .gitignore
-.yarnrc
-vsc-extension-quickstart.md
-**/tsconfig.json
-**/eslint.config.mjs
+test/**
+tools/**
+node_modules/**
+*.vsix
 **/*.map
-**/*.ts
-**/.vscode-test.*

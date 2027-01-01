@@ -1,18 +1,99 @@
 {
     "comments": {
         "lineComment": "//",
-        "blockComment": ["/*", "*/"]
+        "blockComment": [
+            "/*",
+            "*/"
+        ]
     },
     "brackets": [
-        ["{", "}"],
-        ["[", "]"],
-        ["(", ")"]
+        [
+            "{",
+            "}"
+        ],
+        [
+            "[",
+            "]"
+        ],
+        [
+            "(",
+            ")"
+        ]
     ],
     "autoClosingPairs": [
-        { "open": "{", "close": "}" },
-        { "open": "[", "close": "]" },
-        { "open": "(", "close": ")" },
-        { "open": "\"", "close": "\"" },
-        { "open": "'", "close": "'" }
-    ]
+        {
+            "open": "{",
+            "close": "}"
+        },
+        {
+            "open": "[",
+            "close": "]"
+        },
+        {
+            "open": "(",
+            "close": ")"
+        },
+        {
+            "open": "\"",
+            "close": "\"",
+            "notIn": [
+                "string",
+                "comment"
+            ]
+        },
+        {
+            "open": "'",
+            "close": "'",
+            "notIn": [
+                "string",
+                "comment"
+            ]
+        },
+        {
+            "open": "/*",
+            "close": " */",
+            "notIn": [
+                "string"
+            ]
+        }
+    ],
+    "surroundingPairs": [
+        [
+            "{",
+            "}"
+        ],
+        [
+            "[",
+            "]"
+        ],
+        [
+            "(",
+            ")"
+        ],
+        [
+            "\"",
+            "\""
+        ],
+        [
+            "'",
+            "'"
+        ]
+    ],
+    "wordPattern": "[A-Za-z_][A-Za-z_0-9]*|-?\\d*\\.\\d\\w*|-?\\d+\\w*",
+    "indentationRules": {
+        "increaseIndentPattern": {
+            "pattern": "^(?!.*\\b(?:end)\\s*;?\\s*(//.*)?$)\\s*(?:begin|loop|repeat|else|elif|elsif|elseif(\\s*\\(.*\\))?|default\\s*:|case\\b.*:|(if|while|for|switch|from)\\b.*|global|local|private|public|const|declare\\b.*|struct\\b.*|type\\s+\\w+|on\\s+(exit|error))\\s*(//.*)?$",
+            "flags": "i"
+        },
+        "decreaseIndentPattern": {
+            "pattern": "^\\s*(?:end|until\\b.*|else|elif\\b.*|elsif\\b.*|elseif\\b.*|case\\b.*:|default\\s*:)\\s*;?\\s*(//.*)?$",
+            "flags": "i"
+        }
+    },
+    "folding": {
+        "markers": {
+            "start": "^\\s*//\\s*#?region\\b",
+            "end": "^\\s*//\\s*#?endregion\\b"
+        }
+    }
 }

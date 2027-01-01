@@ -1,74 +1,300 @@
 {
-    "name": "bennugd2",
-    "displayName": "BennuGD2 Extension",
-    "description": "Extensión para soporte de BennuGD2.",
-    "version": "0.1.0",
-    "publisher": "Rufidj",
-    "author": "Ruben Hernandez",
-    "activationEvents": [
-        "onLanguage:bennugd2",
-        "onCommand:bennugd2.compile",
-        "onCommand:bennugd2.run"
-    ],
-    "contributes": {
-        "commands": [
-            {
-                "command": "bennugd2.compile",
-                "title": "Compilar"
-            },
-            {
-                "command": "bennugd2.run",
-                "title": "Ejecutar"
-            }
-        ],
-        "languages": [
-            {
-                "id": "bennugd2",
-                "aliases": [
-                    "BennuGD2"
-                ],
-                "extensions": [
-                    ".prg"
-                ],
-                "configuration": "./language-configuration.json"
-            }
-        ],
-        "grammars": [
-            {
-                "language": "bennugd2",
-                "scopeName": "source.bennugd2",
-                "path": "./syntaxes/bennugd2.tmLanguage.json"
-            }
-        ],
-        "keybindings": [
-            {
-                "command": "bennugd2.compile",
-                "key": "f10",
-                "when": "editorTextFocus"
-            },
-            {
-                "command": "bennugd2.run",
-                "key": "f11",
-                "when": "editorTextFocus"
-            }
-        ]
-    },
-    "main": "./extension.js",
-    "engines": {
-        "vscode": "^1.50.0"
-    },
-    "repository": {
-        "type": "git",
-        "url": "https://github.com/Rufidj/BennuGD2VS.git"
-    },
-    "keywords": [
-        "bennugd2",
-        "extension",
-        "vscode"
-    ],
-    "license": "MIT",
-    "icon": "media/Icon.png",
-    "dependencies": {
-        "which": "^5.0.0"
-    }
+	"name": "bennugd2",
+	"displayName": "BennuGD 2 / 3 (con motor 3D)",
+	"description": "BennuGD2 y BennuGD3 en VS Code: colores, autocompletado y ayuda de las 1500 funciones (libmod_3d incluida), errores en el editor, compilar, ejecutar y empaquetar.",
+	"version": "2.0.0",
+	"publisher": "Rufidj",
+	"author": "Ruben Hernandez",
+	"license": "MIT",
+	"icon": "media/Icon.png",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/Rufidj/BennuGD2VS.git"
+	},
+	"engines": {
+		"vscode": "^1.75.0"
+	},
+	"categories": [
+		"Programming Languages",
+		"Snippets"
+	],
+	"keywords": [
+		"bennugd",
+		"bennugd2",
+		"bennugd3",
+		"fenix",
+		"div",
+		"prg",
+		"libmod_3d",
+		"gamedev"
+	],
+	"main": "./extension.js",
+	"activationEvents": [
+		"workspaceContains:**/*.prg"
+	],
+	"contributes": {
+		"languages": [
+			{
+				"id": "bennugd",
+				"aliases": [
+					"BennuGD",
+					"BennuGD2",
+					"BennuGD3"
+				],
+				"extensions": [
+					".prg",
+					".PRG",
+					".inc",
+					".INC"
+				],
+				"configuration": "./language-configuration.json",
+				"icon": {
+					"light": "./media/Icon.png",
+					"dark": "./media/Icon.png"
+				}
+			}
+		],
+		"grammars": [
+			{
+				"language": "bennugd",
+				"scopeName": "source.bennugd",
+				"path": "./syntaxes/bennugd.tmLanguage.json"
+			}
+		],
+		"snippets": [
+			{
+				"language": "bennugd",
+				"path": "./snippets/bennugd.json"
+			}
+		],
+		"commands": [
+			{
+				"command": "bennugd.compile",
+				"title": "Compilar",
+				"category": "BennuGD",
+				"icon": "$(gear)"
+			},
+			{
+				"command": "bennugd.run",
+				"title": "Compilar y ejecutar",
+				"category": "BennuGD",
+				"icon": "$(play)"
+			},
+			{
+				"command": "bennugd.runOnly",
+				"title": "Ejecutar sin compilar",
+				"category": "BennuGD"
+			},
+			{
+				"command": "bennugd.stop",
+				"title": "Detener el juego",
+				"category": "BennuGD",
+				"icon": "$(debug-stop)"
+			},
+			{
+				"command": "bennugd.selectEngine",
+				"title": "Elegir motor (BennuGD2 / BennuGD3)",
+				"category": "BennuGD"
+			},
+			{
+				"command": "bennugd.buildPackage",
+				"title": "Crear paquete para una plataforma (BennuGD3)",
+				"category": "BennuGD"
+			},
+			{
+				"command": "bennugd.translateToC",
+				"title": "Traducir a C nativo (BennuGD3)",
+				"category": "BennuGD"
+			},
+			{
+				"command": "bennugd.openDocs",
+				"title": "Abrir documentación",
+				"category": "BennuGD"
+			}
+		],
+		"menus": {
+			"editor/title/run": [
+				{
+					"command": "bennugd.run",
+					"when": "editorLangId == bennugd",
+					"group": "navigation@0"
+				},
+				{
+					"command": "bennugd.compile",
+					"when": "editorLangId == bennugd",
+					"group": "navigation@1"
+				}
+			],
+			"commandPalette": [
+				{
+					"command": "bennugd.compile",
+					"when": "editorLangId == bennugd || workspaceContains:**/*.prg"
+				}
+			]
+		},
+		"keybindings": [
+			{
+				"command": "bennugd.compile",
+				"key": "f10",
+				"when": "editorLangId == bennugd && !inDebugMode"
+			},
+			{
+				"command": "bennugd.run",
+				"key": "f11",
+				"when": "editorLangId == bennugd && !inDebugMode"
+			},
+			{
+				"command": "bennugd.stop",
+				"key": "shift+f11",
+				"when": "editorLangId == bennugd && !inDebugMode"
+			}
+		],
+		"configuration": {
+			"title": "BennuGD",
+			"properties": {
+				"bennugd.engine": {
+					"type": "string",
+					"enum": ["auto", "bennugd3", "bennugd2"],
+					"enumDescriptions": [
+						"BennuGD3 si está instalado; si no, BennuGD2",
+						"bgd3c / bgd3i (.dcb3)",
+						"bgdc / bgdi (.dcb)"
+					],
+					"default": "auto",
+					"scope": "resource",
+					"description": "Motor con el que se compila, ejecuta y se filtra el autocompletado. También se cambia desde la barra de estado."
+				},
+				"bennugd.bennugd3.binDir": {
+					"type": "string",
+					"default": "",
+					"scope": "machine-overridable",
+					"markdownDescription": "Carpeta con `bgd3c` y `bgd3i`. Vacío: se buscan en el PATH y en `~/BennuGD3/build/<plataforma>/bin`."
+				},
+				"bennugd.bennugd3.root": {
+					"type": "string",
+					"default": "",
+					"scope": "machine-overridable",
+					"markdownDescription": "Carpeta de las fuentes de BennuGD3 (para abrir su manual y los shaders de Vulkan del 3D). Vacío: se deduce de `binDir` o `~/BennuGD3`."
+				},
+				"bennugd.bennugd2.binDir": {
+					"type": "string",
+					"default": "",
+					"scope": "machine-overridable",
+					"markdownDescription": "Carpeta con `bgdc` y `bgdi`. Vacío: se buscan en el PATH y en `~/BennuGD2/build/<plataforma>/bin`."
+				},
+				"bennugd.bennugd2.root": {
+					"type": "string",
+					"default": "",
+					"scope": "machine-overridable",
+					"markdownDescription": "Carpeta de las fuentes de BennuGD2. Vacío: se deduce de `binDir` o `~/BennuGD2`."
+				},
+				"bennugd.mainFile": {
+					"type": "string",
+					"default": "",
+					"scope": "resource",
+					"markdownDescription": "`.prg` principal del proyecto (relativo al área de trabajo). Vacío: el archivo activo o, si es un `include`, el `.prg` que lo incluye."
+				},
+				"bennugd.compilerArgs": {
+					"type": "array",
+					"items": { "type": "string" },
+					"default": [],
+					"scope": "resource",
+					"markdownDescription": "Opciones extra para el compilador, p. ej. `[\"-g\"]` (depuración) o `[\"-i\", \"${workspaceFolder}/lib\"]`."
+				},
+				"bennugd.runArgs": {
+					"type": "array",
+					"items": { "type": "string" },
+					"default": [],
+					"scope": "resource",
+					"description": "Argumentos que recibe el juego (argv)."
+				},
+				"bennugd.env": {
+					"type": "object",
+					"additionalProperties": { "type": "string" },
+					"default": {},
+					"scope": "resource",
+					"markdownDescription": "Variables de entorno al compilar y ejecutar, p. ej. `{\"G3D_LOG\": \"3\", \"SDL_AUDIODRIVER\": \"dummy\"}`."
+				},
+				"bennugd.renderer3d": {
+					"type": "string",
+					"enum": ["auto", "vulkan", "opengl"],
+					"enumDescriptions": [
+						"Lo que elija el motor (Vulkan si hay shaders SPIR-V o glslangValidator)",
+						"Fuerza Vulkan",
+						"Fuerza OpenGL (BennuGD3: G3D_BGD3_VULKAN=0; BennuGD2: BGD_BACKEND=opengl)"
+					],
+					"default": "auto",
+					"scope": "resource",
+					"markdownDescription": "Backend de dibujo de `libmod_3d` al ejecutar. Con Vulkan la extensión pone `G3D_GLSL2SPV` si encuentra el conversor en las fuentes."
+				},
+				"bennugd.runIn": {
+					"type": "string",
+					"enum": ["output", "terminal"],
+					"enumDescriptions": [
+						"Panel de salida «BennuGD» (se puede detener con Mayús+F11)",
+						"Terminal integrado (permite escribir en stdin)"
+					],
+					"default": "output",
+					"description": "Dónde se ve lo que escribe el juego (say, errores)."
+				},
+				"bennugd.compileBeforeRun": {
+					"type": "boolean",
+					"default": true,
+					"description": "Compilar antes de ejecutar (F11)."
+				},
+				"bennugd.saveBeforeCompile": {
+					"type": "boolean",
+					"default": true,
+					"description": "Guardar todos los archivos antes de compilar."
+				},
+				"bennugd.jumpToError": {
+					"type": "boolean",
+					"default": true,
+					"description": "Al fallar la compilación, llevar el cursor al primer error."
+				},
+				"bennugd.revealOutput": {
+					"type": "string",
+					"enum": ["always", "onError", "never"],
+					"default": "onError",
+					"description": "Cuándo mostrar el panel de salida al compilar (al ejecutar se muestra salvo con «never»)."
+				},
+				"bennugd.packageOutDir": {
+					"type": "string",
+					"default": "",
+					"markdownDescription": "Carpeta para los paquetes de `bgd3c -t <plataforma>`. Vacío: `out/` junto al `.prg`."
+				},
+				"bennugd.completion.case": {
+					"type": "string",
+					"enum": ["lower", "upper"],
+					"default": "lower",
+					"description": "Cómo se escriben las funciones al autocompletar (el lenguaje no distingue mayúsculas)."
+				},
+				"bennugd.completion.keywordCase": {
+					"type": "string",
+					"enum": ["upper", "lower"],
+					"default": "upper",
+					"description": "Cómo se escriben las palabras reservadas al autocompletar (BEGIN, END...)."
+				}
+			}
+		},
+		"problemMatchers": [
+			{
+				"name": "bennugd",
+				"owner": "bennugd",
+				"fileLocation": ["autoDetect", "${fileDirname}"],
+				"pattern": {
+					"regexp": "^(.*?):(\\d+):\\s*(error|warning):\\s*(.*)$",
+					"file": 1,
+					"line": 2,
+					"severity": 3,
+					"message": 4
+				}
+			}
+		]
+	},
+	"scripts": {
+		"gen": "python3 tools/gen_functions.py --bgd2 ~/BennuGD2 --bgd3 ~/BennuGD3",
+		"test": "node test/run.js",
+		"package": "npx --yes @vscode/vsce package"
+	}
 }
